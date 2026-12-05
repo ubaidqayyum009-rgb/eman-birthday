@@ -1,181 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b12">
-<title>Eman — The Birthday Experience</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080c13">
+<title>Eman — Birthday Worlds</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--gold:#e9c982;--ink:#080b12;--muted:#aeb6c5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#f7f4ed;font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer} .serif{font-family:'Playfair Display',serif}
-nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:17px 5vw;background:linear-gradient(#080b12e8,transparent);backdrop-filter:blur(8px)}
-.brand{letter-spacing:.25em;font-size:11px;color:var(--gold)}nav a{color:#e8e4da;text-decoration:none;font-size:12px;margin-left:20px}
-section{min-height:100svh;padding:110px 7vw 70px;position:relative;overflow:hidden}
-.hero{display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 35%,#30334b 0%,#121827 40%,#080b12 76%)}
-.eyebrow{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:10px}
-h1{font:600 clamp(58px,12vw,140px)/.95 'Playfair Display',serif;margin:25px 0 18px;letter-spacing:-.05em}
-.sub{color:#c3c7d0;max-width:540px;line-height:1.8;margin:auto}
-.goldbtn{border:1px solid #d8bd7d;background:linear-gradient(135deg,#e7d09c,#b38b4e);color:#111;padding:14px 24px;border-radius:30px;font-weight:700;letter-spacing:.04em;box-shadow:0 10px 40px #d2ad5733}
-.ghost{border:1px solid #ffffff38;background:#ffffff0c;color:#fff;padding:12px 20px;border-radius:28px}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.sectionhead{max-width:750px;margin-bottom:28px}.sectionhead h2{font:600 clamp(42px,7vw,78px)/1 'Playfair Display',serif;margin:12px 0}.sectionhead p{color:var(--muted);line-height:1.7}
-#ride{background:linear-gradient(145deg,#111927,#090d16 65%,#17131b)}
-.gamewrap{max-width:1100px;margin:auto;border:1px solid #ffffff24;border-radius:24px;overflow:hidden;background:#090e18;box-shadow:0 30px 100px #0009}
-.gamebar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#d9dce4;font-size:12px;gap:10px;flex-wrap:wrap}
-#game{display:block;width:100%;height:min(62vh,570px);background:#101827;touch-action:none}
-.gamecontrols{display:flex;justify-content:center;gap:12px;padding:14px;flex-wrap:wrap;background:#0c111c}
-.control{width:62px;height:48px;border-radius:14px;border:1px solid #ffffff35;background:#ffffff10;color:white;font-size:20px;touch-action:none}
-.hint{font-size:11px;color:#aeb6c5;text-align:center;padding:0 12px 16px}
-#camera{background:radial-gradient(ellipse at 80% 10%,#243c51,#0a111b 60%)}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px}
-.choice{position:relative;min-height:185px;border:1px solid #ffffff35;border-radius:20px;overflow:hidden;padding:24px;text-align:left;color:white;background:#172537;isolation:isolate}
-.choice:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.8}
-.choice.mountain:before{background:linear-gradient(145deg,#7b9ba4,#253d52 45%,#111b2b);clip-path:polygon(0 100%,0 60%,25% 20%,42% 58%,62% 8%,100% 70%,100% 100%)}
-.choice.sea:before{background:linear-gradient(180deg,#f4b879,#4e9aa9 52%,#143d59);opacity:.9}
-.choice strong{display:block;font:600 30px 'Playfair Display',serif}.choice span{font-size:12px;color:#f4f2e9}
-.studio{display:none;margin-top:22px;border:1px solid #ffffff30;border-radius:22px;overflow:hidden;background:#101b29}
-#photoScene{display:block;width:100%;height:390px;touch-action:pan-y}
-.studiofoot{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px;flex-wrap:wrap}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:28px}
-.memory{border:1px solid #ffffff24;border-radius:14px;overflow:hidden;background:#ffffff0a}
-.memory img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.memory div{padding:9px;font-size:11px;color:#d8dce5}
-#holy{background:radial-gradient(ellipse at 50% 45%,#202c35,#0b1119 70%)}
-.immersive{max-width:1100px;margin:auto;border:1px solid #ffffff28;border-radius:24px;overflow:hidden;background:#080c12}
-#holyCanvas{width:100%;height:min(64vh,590px);display:block;touch-action:pan-y}
-.holytools{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.letter{background:linear-gradient(145deg,#1b202c,#0b0f17);text-align:center}
-.letterbox{max-width:700px;margin:auto;border:1px solid #d5b97655;padding:clamp(25px,6vw,60px);border-radius:22px;background:#ffffff05}
-.letterbox p{color:#c5c8d0;line-height:1.9}
-footer{text-align:center;padding:35px;color:#7f8795;font-size:11px;letter-spacing:.15em}
-@media(max-width:650px){nav{padding:14px 5vw}nav a{margin-left:10px;font-size:10px}section{padding:100px 5vw 55px}.choices{grid-template-columns:1fr}.choice{min-height:145px}#photoScene{height:300px}.sectionhead h2{font-size:48px}}
+:root{--gold:#e8ca8b;--bg:#080c13;--muted:#aeb8c6}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f5f2eb;font-family:system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}.hero{min-height:88svh;display:grid;place-items:center;text-align:center;padding:80px 7vw;background:radial-gradient(ellipse at 50% 38%,#34445a,#111b29 48%,#080c13 80%)}.eyebrow{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}.hero h1{font:600 clamp(54px,11vw,112px)/.98 Georgia,serif;margin:20px 0}.hero p{max-width:580px;color:#c3cad4;line-height:1.8;margin:0 auto 26px}.gold,.ghost{border-radius:28px;padding:13px 21px;border:1px solid #e8ca8b88}.gold{background:linear-gradient(135deg,#f1dfb4,#b68d4f);color:#141414;font-weight:700}.ghost{background:#ffffff0b;color:#f4f0e8}.top{position:sticky;top:0;z-index:20;background:#080c13dc;backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:13px 5vw;border-bottom:1px solid #ffffff12}.brand{color:var(--gold);letter-spacing:.2em;font-size:11px}.top a{color:#e8e3d8;text-decoration:none;font-size:12px;margin-left:15px}section{padding:85px 6vw;min-height:80svh}.head{max-width:760px;margin:0 auto 26px;text-align:center}.head h2{font:600 clamp(38px,7vw,68px)/1.05 Georgia,serif;margin:12px 0}.head p{color:var(--muted);line-height:1.7}.garage{background:linear-gradient(150deg,#131e2d,#080c13 75%)}.panel{max-width:1100px;margin:auto;border:1px solid #ffffff24;border-radius:22px;overflow:hidden;background:#0c121c;box-shadow:0 28px 90px #0008}.bar{padding:13px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;letter-spacing:.12em;color:#d9dce2}.stage{height:min(64vh,600px);min-height:350px;position:relative;background:radial-gradient(#24364a,#090f18)}#world{display:block;width:100%;height:100%;touch-action:none}.overlay{position:absolute;left:14px;top:14px;right:14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.pill{background:#080c13b9;border:1px solid #ffffff28;padding:8px 11px;border-radius:20px;font-size:11px}.loadrow,.controls,.footrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:13px}.loadrow input{max-width:240px;font-size:11px;color:#d9dce2}.small{font-size:11px;color:#9da8b8;text-align:center;line-height:1.6;padding:0 16px 14px}.pad{width:64px;height:56px;border:1px solid #ffffff35;background:#ffffff10;color:white;border-radius:16px;font-size:22px;touch-action:none}.pad.go{background:#d4b36f;color:#151515;font-size:13px;font-weight:800;width:88px}.pad.brake{background:#6d3030}.select{border:1px solid #ffffff35;background:#111b28;color:white;padding:11px 14px;border-radius:22px}.status{color:var(--gold);font-size:12px;text-align:center;min-height:20px;padding:0 12px 10px}.camera{background:radial-gradient(ellipse at 50% 0%,#23394a,#080d15 72%)}.worldcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:850px;margin:0 auto 18px}.worldcard{border:1px solid #ffffff30;border-radius:16px;padding:18px;text-align:left;background:linear-gradient(145deg,#233b4b,#111b28);color:white;min-height:105px}.worldcard strong{display:block;font:26px Georgia,serif;margin-bottom:6px}.worldcard span{font-size:11px;color:#d1d7df}.holy{background:linear-gradient(150deg,#182632,#090e15)}.video{max-width:1050px;margin:auto;border:1px solid #ffffff30;border-radius:20px;overflow:hidden;background:#000}.video iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.note{max-width:850px;margin:14px auto;color:#aeb8c6;font-size:12px;line-height:1.7;text-align:center}.letter{text-align:center;background:#0d121b}.letter .box{max-width:700px;margin:auto;border:1px solid #d8bd7a55;border-radius:22px;padding:35px 25px}.letter p{color:#c2cad4;line-height:1.9}footer{text-align:center;color:#7e8998;padding:30px;font-size:10px;letter-spacing:.2em}
+@media(max-width:620px){.top{padding:12px 4vw}.top a{font-size:10px;margin-left:8px}section{padding:70px 4vw}.stage{height:58vh;min-height:330px}.worldcards{grid-template-columns:1fr}.pad{width:58px;height:54px}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
 </head>
 <body>
-<nav><div class="brand">EMAN / 2026</div><div><a href="#ride">RIDE</a><a href="#camera">CAMERA</a><a href="#holy">MAKKAH</a></div></nav>
-<section class="hero">
- <div><div class="eyebrow">A little world made for you</div><h1 class="serif">Happy Birthday,<br><i style="color:var(--gold)">Eman.</i></h1><p class="sub">Today, the whole experience is yours. Choose your adventure, capture a memory, and take a quiet moment for what matters most.</p><div class="actions"><button class="goldbtn" onclick="document.querySelector('#ride').scrollIntoView({behavior:'smooth'})">ENTER YOUR WORLD</button></div></div>
-</section>
-<section id="ride">
- <div class="sectionhead"><div class="eyebrow">01 — THE ARCADE GARAGE</div><h2 class="serif">Start your<br>own adventure.</h2><p>A cinematic, fantasy arcade ride inspired by the BMW S 1000 RR. This is a playful game world—not a real riding simulator.</p></div>
- <div class="gamewrap">
-  <div class="gamebar"><span>EMAN'S NIGHT RUN · ARCADE MODE</span><span id="score">DISTANCE 0000</span></div>
-  <canvas id="game" aria-label="Fantasy arcade bike game"></canvas>
-  <div class="gamecontrols"><button class="control" id="left">←</button><button class="control" id="boost">✦</button><button class="control" id="right">→</button></div>
-  <div class="hint">Use ← → or the on-screen controls to glide between glowing lanes. ✦ gives a short arcade boost.</div>
- </div>
- <div class="actions"><button class="ghost" onclick="startRide()">START / RESTART RIDE</button><button class="ghost" onclick="toggleSound()">SOUND: <span id="soundLabel">ON</span></button></div>
-</section>
-<section id="camera">
- <div class="sectionhead"><div class="eyebrow">02 — THE PHOTO STUDIO</div><h2 class="serif">Find your view.</h2><p>Choose a place. Explore the scene, frame your shot, and save the moment to Eman's memory album.</p></div>
- <div class="choices">
-  <button class="choice mountain" onclick="openScene('mountain')"><strong>Mountain escape</strong><span>Golden peaks · crisp air · quiet skies</span></button>
-  <button class="choice sea" onclick="openScene('sea')"><strong>By the sea</strong><span>Ocean light · soft waves · sunset</span></button>
- </div>
- <div class="studio" id="studio">
-  <canvas id="photoScene"></canvas>
-  <div class="studiofoot"><span id="sceneLabel">MOUNTAIN / VIEWFINDER</span><div class="actions" style="margin:0"><button class="ghost" onclick="changeView()">CHANGE VIEW</button><button class="goldbtn" onclick="takePhoto()">TAKE PHOTO</button></div></div>
- </div>
- <h3 class="serif" style="font-size:30px;margin:35px 0 5px">Your memory album</h3><p class="sub" style="margin:0">Photos you take here stay in this browser on this device.</p>
- <div class="gallery" id="gallery"></div>
-</section>
-<section id="holy">
- <div class="sectionhead"><div class="eyebrow">03 — A MOMENT IN MAKKAH</div><h2 class="serif">A little closer<br>to peace.</h2><p>A respectful, illustrated panoramic-style scene inspired by the Masjid al-Haram. Drag across the scene to look around, and take a quiet moment for dua.</p></div>
- <div class="immersive"><canvas id="holyCanvas"></canvas><div class="holytools"><span style="font-size:12px;color:#d6d4ce">DRAG TO LOOK AROUND · IMMERSIVE PANORAMA</span><button class="goldbtn" onclick="dua()">MAKE A DU'A</button></div></div>
- <p id="duaText" class="serif" style="text-align:center;color:var(--gold);font-size:22px;margin-top:25px"></p>
-</section>
-<section class="letter">
- <div class="letterbox"><div class="eyebrow">FROM YOUR BIG BROTHER</div><h2 class="serif" style="font-size:clamp(38px,7vw,66px);margin:18px 0">To Eman,</h2><p>May your life be full of beautiful places, kind people, brave dreams, and moments that become your favourite memories. Keep your heart soft, your curiosity alive, and your smile unstoppable.</p><p style="color:var(--gold);font-family:'Playfair Display',serif;font-size:24px">Happy Birthday. Always cheering for you.</p><div class="eyebrow">WITH LOVE · YOUR BROTHER</div></div>
-</section>
-<footer>MADE FOR EMAN · A WORLD OF HER OWN</footer>
-<script>
-const $=id=>document.getElementById(id);
-let soundOn=true,rideOn=false,dist=0,lane=0,boost=0,last=0,raf=0;
-const game=$('game'),g=game.getContext('2d');
-function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=Math.floor(r.width*d);c.height=Math.floor(r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {w:r.width,h:r.height,x}}
-let gw=0,gh=0;
-function resizeGame(){let s=fit(game);gw=s.w;gh=s.h;drawGame(0)}
-window.addEventListener('resize',()=>{resizeGame();drawPhoto();drawHoly()});
-function sound(freq=220,duration=.12,type='sine',volume=.045){if(!soundOn)return;try{let a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.value=freq;v.gain.setValueAtTime(volume,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+duration);o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+duration)}catch(e){}}
-function toggleSound(){soundOn=!soundOn;$('soundLabel').textContent=soundOn?'ON':'OFF';if(soundOn)sound(520)}
-function drawGame(t){
- const w=gw,h=gh;if(!w)return;g.clearRect(0,0,w,h);
- let sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#101a2b');sky.addColorStop(.55,'#29364a');sky.addColorStop(1,'#10121b');g.fillStyle=sky;g.fillRect(0,0,w,h);
- // distant city lights
- for(let i=0;i<42;i++){let x=(i*83%w),y=h*.38+(i*37%(h*.19));g.fillStyle=i%3?'#f1cb7a88':'#a8d7f188';g.fillRect(x,y,2,2)}
- let horizon=h*.42, roadTop=w*.22, roadBottom=w*.92;
- g.fillStyle='#171a23';g.beginPath();g.moveTo(w/2-roadTop/2,horizon);g.lineTo(w/2+roadTop/2,horizon);g.lineTo(w/2+roadBottom/2,h);g.lineTo(w/2-roadBottom/2,h);g.closePath();g.fill();
- g.strokeStyle='#d2b875';g.lineWidth=2;g.beginPath();g.moveTo(w/2-roadTop/2,horizon);g.lineTo(w/2-roadBottom/2,h);g.moveTo(w/2+roadTop/2,horizon);g.lineTo(w/2+roadBottom/2,h);g.stroke();
- // moving luminous lane dashes
- for(let i=0;i<12;i++){let p=((i/12+(t*.00035)%1)%1),y=horizon+p*(h-horizon),half=roadTop/2+p*(roadBottom-roadTop)/2;g.strokeStyle='#e8d9b366';g.lineWidth=1+p*2;g.beginPath();g.moveTo(w/2-half/3,y);g.lineTo(w/2-half/3,y+8+p*22);g.moveTo(w/2+half/3,y);g.lineTo(w/2+half/3,y+8+p*22);g.stroke()}
- // glow gates
- for(let i=0;i<5;i++){let x=(i*177+Math.sin(t*.0005+i)*22)%w,y=horizon-12-(i%2)*22;g.fillStyle='#f2cf7b';g.globalAlpha=.25;g.fillRect(x,y,3,18);g.globalAlpha=1}
- // stylized bike silhouette
- let bx=w/2+lane*w*.18,by=h*.77,scale=Math.min(w/340,1.35);
- g.save();g.translate(bx,by);g.scale(scale,scale);
- g.shadowColor='#f3c969';g.shadowBlur=25;
- g.fillStyle='#e9c982';g.beginPath();g.ellipse(0,17,34,8,0,0,Math.PI*2);g.fill();g.shadowBlur=0;
- g.strokeStyle='#11151c';g.lineWidth=8;g.beginPath();g.arc(-20,24,12,0,Math.PI*2);g.arc(21,24,12,0,Math.PI*2);g.stroke();
- g.strokeStyle='#e6e9ed';g.lineWidth=4;g.beginPath();g.moveTo(-20,24);g.lineTo(-4,-1);g.lineTo(21,24);g.lineTo(9,-6);g.stroke();
- g.fillStyle='#e3bd70';g.beginPath();g.moveTo(-14,-3);g.lineTo(4,-20);g.lineTo(19,-8);g.lineTo(9,4);g.lineTo(-13,5);g.closePath();g.fill();
- g.fillStyle='#d9e9f5';g.beginPath();g.ellipse(1,-22,8,11,0,0,Math.PI*2);g.fill();
- g.fillStyle='#e9c982';g.fillRect(-8,-31,16,3);
- g.restore();
- // HUD
- g.fillStyle='#fff';g.font='11px DM Sans';g.fillText('ARCADE MODE',16,24);g.fillStyle='#e9c982';g.fillText('✦ BOOST '+(boost>0?'READY':'CHARGING'),16,42);
+<nav class="top"><div class="brand">EMAN · 2026</div><div><a href="#ride">RIDE</a><a href="#camera">WORLDS</a><a href="#makkah">MAKKAH VR</a></div></nav>
+<header class="hero"><div><div class="eyebrow">A world made for you</div><h1>Happy Birthday,<br><span style="color:var(--gold)">Eman.</span></h1><p>Your own little universe: a dream superbike, roads to explore, beautiful places to discover, and a peaceful 360° visit to Makkah.</p><button class="gold" onclick="document.querySelector('#ride').scrollIntoView({behavior:'smooth'})">ENTER THE EXPERIENCE ↓</button></div></header>
+<section class="garage" id="ride"><div class="head"><div class="eyebrow">01 · THE GARAGE</div><h2>BMW S 1000 RR</h2><p>A 3D arcade ride for mobile. Load the BMW GLB model below to see that exact bike in the game world; this is a fictional game, not a real-world riding simulator or riding lesson.</p></div>
+<div class="panel"><div class="bar"><span>EMAN'S OPEN ROAD</span><span id="speed">PACE 0</span></div><div class="stage"><canvas id="world"></canvas><div class="overlay"><span class="pill" id="sceneName">MOUNTAIN ROAD</span><span class="pill" id="gear">GEAR N</span></div></div>
+<div class="loadrow"><label class="small" for="bikeFile">BMW model (.GLB):</label><input id="bikeFile" type="file" accept=".glb,model/gltf-binary"><label class="small" for="engineFile">Real engine audio:</label><input id="engineFile" type="file" accept="audio/*"><button class="ghost" id="soundBtn">ENGINE SOUND: OFF</button><button class="ghost" id="viewBtn">CAMERA: CHASE</button></div>
+<div class="controls"><button class="pad" id="left">◀</button><button class="pad brake" id="brake">BRAKE</button><button class="pad go" id="throttle">THROTTLE</button><button class="pad" id="right">▶</button></div>
+<div class="footrow"><button class="select" id="mountain">MOUNTAIN</button><button class="select" id="sea">SEA COAST</button><button class="select" id="reset">RESET RIDE</button></div>
+<div class="status" id="bikeStatus">Waiting for a BMW S1000RR .glb model file.</div>
+<div class="small">Touch and hold ◀ / ▶ to steer. Hold THROTTLE to accelerate and BRAKE to slow down. For an authentic recorded engine sound, load an audio file above; without one, the built-in tone is only a basic synthesized placeholder. For best performance use Chrome on Android. Use only a 3D model file you already have permission to use.</div></div></section>
+<section class="camera" id="camera"><div class="head"><div class="eyebrow">02 · THE CAMERA</div><h2>Choose your world.</h2><p>Switch the actual 3D riding environment between a mountain road and a coastal road.</p></div><div class="worldcards"><button class="worldcard" onclick="setWorld('mountain')"><strong>Mountain escape</strong><span>High ridges · pine forest · winding road</span></button><button class="worldcard" onclick="setWorld('sea')"><strong>Sea coast</strong><span>Ocean horizon · coastal road · open sky</span></button></div><p class="note">These are procedurally generated 3D game environments, not real-world video footage.</p></section>
+<section class="holy" id="makkah"><div class="head"><div class="eyebrow">03 · A DREAM OF THE HEART</div><h2>Makkah Mukarramah</h2><p>Actual 360° footage of Masjid al-Haram. Drag with your finger, or use the motion controls in the YouTube player on a compatible phone.</p></div><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/E31oZ8ZDZEA?rel=0&playsinline=1" title="Masjid al-Haram Makkah 360 VR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; xr-spatial-tracking" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="note">For the immersive view: open the video fullscreen, choose the highest available quality, and use the 360° controls. VR headset mode depends on the video player and device support.</p><div style="text-align:center;margin-top:22px;color:var(--gold);font:italic 20px Georgia,serif">May Allah invite you to His blessed house. Ameen.</div></section>
+<section class="letter"><div class="box"><div class="eyebrow">FROM YOUR BIG BROTHER</div><h2 style="font:52px Georgia,serif;color:var(--gold);margin:16px 0">Dear Eman,</h2><p>May your life be full of beautiful places, kind people, brave dreams, and moments that become your favourite memories. Keep your heart soft, your curiosity alive, and your smile unstoppable.</p><p style="color:var(--gold);font:24px Georgia,serif">Happy Birthday. Always cheering for you. ❤️</p></div></section><footer>MADE WITH LOVE · FOR EMAN</footer>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const canvas=document.querySelector('#world'),status=document.querySelector('#bikeStatus'),speedEl=document.querySelector('#speed');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb8c8);scene.fog=new THREE.Fog(0x9bb8c8,45,240);
+const camera=new THREE.PerspectiveCamera(62,1,.1,700);camera.position.set(0,4,10);
+scene.add(new THREE.HemisphereLight(0xddeeff,0x52606b,2.0));const sun=new THREE.DirectionalLight(0xffedcf,3.2);sun.position.set(-30,55,24);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const worldGroup=new THREE.Group();scene.add(worldGroup);let bike=null,bikeRoot=null,worldType='mountain',speed=0,steer=0,throttle=false,braking=false,view='chase',clock=new THREE.Clock(),audio=null,osc=null,gain=null,filter=null,soundOn=false,engineClip=null,engineUrl=null;
+const roadMat=new THREE.MeshStandardMaterial({color:0x30343b,roughness:.92}),lineMat=new THREE.MeshStandardMaterial({color:0xe4d4a8,roughness:.7}),grassMat=new THREE.MeshStandardMaterial({color:0x3d5945,roughness:1}),rockMat=new THREE.MeshStandardMaterial({color:0x64717a,roughness:1}),sandMat=new THREE.MeshStandardMaterial({color:0xc4a477,roughness:1}),waterMat=new THREE.MeshStandardMaterial({color:0x197c9a,roughness:.3,metalness:.15});
+function mesh(geo,mat,x,y,z,sx=1,sy=1,sz=1){let m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.receiveShadow=true;worldGroup.add(m);return m}
+function clearWorld(){while(worldGroup.children.length){let o=worldGroup.children.pop();if(o.geometry)o.geometry.dispose()} }
+function makeWorld(type){worldType=type;clearWorld();const isSea=type==='sea';scene.background.set(isSea?0x9ac8d5:0x9bb8c8);scene.fog.color.set(isSea?0x9ac8d5:0x9bb8c8);document.querySelector('#sceneName').textContent=isSea?'SEA COAST':'MOUNTAIN ROAD';
+mesh(new THREE.PlaneGeometry(900,900),isSea?sandMat:grassMat,0,-.12,-180).rotation.x=-Math.PI/2;
+// road with long, slightly curving segments
+for(let i=0;i<34;i++){let z=12-i*12;let curve=Math.sin(i*.11)*i*.12;mesh(new THREE.BoxGeometry(9,.18,13),roadMat,curve,.02,z);mesh(new THREE.BoxGeometry(.13,.025,5),lineMat,curve-1.45,.12,z);mesh(new THREE.BoxGeometry(.13,.025,5),lineMat,curve+1.45,.12,z);}
+if(isSea){mesh(new THREE.PlaneGeometry(800,800),waterMat,0,-.02,-230).rotation.x=-Math.PI/2;for(let i=0;i<22;i++){let z=-30-i*10;mesh(new THREE.BoxGeometry(2+Math.random()*7,.08,1.5),new THREE.MeshStandardMaterial({color:0xb6dce0,transparent:true,opacity:.4}),18+Math.random()*40,.03,z)}}
+for(let i=0;i<75;i++){let z=15-Math.random()*380,side=Math.random()<.5?-1:1,x=side*(10+Math.random()*35),h=isSea?2+Math.random()*6:7+Math.random()*25;let m=mesh(new THREE.ConeGeometry(isSea?2+Math.random()*3:4+Math.random()*8,h,5),isSea?sandMat:rockMat,x,h/2-0.1,z);if(!isSea){m.rotation.z=(Math.random()-.5)*.18;for(let j=0;j<2;j++){let tree=mesh(new THREE.ConeGeometry(1.4,5,6),new THREE.MeshStandardMaterial({color:0x254735,roughness:1}),x+(Math.random()-.5)*7,2.5,z+(Math.random()-.5)*9);}}}
 }
-function loop(ts){if(!rideOn)return;let dt=Math.min(40,ts-last||16);last=ts;dist+=dt*(boost>0?0.22:0.12);boost=Math.max(0,boost-dt);$('score').textContent='DISTANCE '+String(Math.floor(dist)).padStart(4,'0');drawGame(ts);raf=requestAnimationFrame(loop)}
-function startRide(){cancelAnimationFrame(raf);rideOn=true;dist=0;boost=0;last=0;raf=requestAnimationFrame(loop);sound(150,.3,'sawtooth',.025)}
-function move(n){lane=Math.max(-1,Math.min(1,lane+n));sound(340+lane*70,.07,'triangle',.025);drawGame(performance.now())}
-function boostRide(){boost=1800;sound(600,.2,'sawtooth',.035)}
-['left','right'].forEach(id=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();move(id==='left'?-1:1)}));
-$('boost').addEventListener('pointerdown',e=>{e.preventDefault();boostRide()});
-window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(e.key===' ')boostRide()});
-resizeGame();startRide();
-let scene='mountain',view=0;
-const pc=$('photoScene'),pctx=pc.getContext('2d');
-function openScene(s){scene=s;view=0;$('studio').style.display='block';$('sceneLabel').textContent=s.toUpperCase()+' / VIEWFINDER';drawPhoto();$('studio').scrollIntoView({behavior:'smooth',block:'center'})}
-function changeView(){view=(view+1)%3;drawPhoto()}
-function drawPhoto(){
- if(!$('studio')||$('studio').style.display==='none')return;let z=fit(pc),c=z.x,w=z.w,h=z.h;
- let sky=c.createLinearGradient(0,0,0,h);if(scene==='mountain'){sky.addColorStop(0,['#9fc1d1','#edb78a','#667d9a'][view]);sky.addColorStop(1,'#e5b77c')}else{sky.addColorStop(0,['#f5b879','#b7d9dc','#ed9c86'][view]);sky.addColorStop(1,'#28677e')}c.fillStyle=sky;c.fillRect(0,0,w,h);
- if(scene==='mountain'){
-  c.fillStyle='#526a79';c.beginPath();c.moveTo(0,h*.78);c.lineTo(w*.22,h*.22);c.lineTo(w*.38,h*.66);c.lineTo(w*.61,h*.12);c.lineTo(w*.9,h*.72);c.lineTo(w,h*.4);c.lineTo(w,h);c.lineTo(0,h);c.fill();
-  c.fillStyle='#d7e4e4';c.beginPath();c.moveTo(w*.22,h*.22);c.lineTo(w*.18,h*.36);c.lineTo(w*.25,h*.32);c.lineTo(w*.3,h*.42);c.fill();
-  c.fillStyle='#283e4b';c.beginPath();c.moveTo(0,h*.82);c.lineTo(w*.35,h*.58);c.lineTo(w*.55,h*.83);c.lineTo(w*.8,h*.53);c.lineTo(w,h*.8);c.lineTo(w,h);c.lineTo(0,h);c.fill();
- }else{
-  c.fillStyle='#f5d7a0';c.beginPath();c.arc(w*.75,h*.25,35,0,Math.PI*2);c.fill();
-  c.fillStyle='#3c8da0';c.fillRect(0,h*.52,w,h*.48);
-  for(let i=0;i<8;i++){let y=h*.58+i*19;c.strokeStyle='#d5e9dc66';c.lineWidth=2;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(w*.3,y-10,w*.65,y+10,w,y-4);c.stroke()}
-  c.fillStyle='#d8a979';c.beginPath();c.moveTo(0,h*.78);c.quadraticCurveTo(w*.5,h*.68,w,h*.83);c.lineTo(w,h);c.lineTo(0,h);c.fill();
- }
- // foreground grass/rock details
- for(let i=0;i<50;i++){let x=(i*79)%w,y=h*.82+(i*31%(h*.18));c.fillStyle=scene==='mountain'?'#c4b18b':'#e9d0a0';c.globalAlpha=.25;c.fillRect(x,y,2,2)}c.globalAlpha=1;
- // viewfinder
- c.strokeStyle='#fff9';c.lineWidth=1.2;c.strokeRect(18,18,w-36,h-36);c.beginPath();c.moveTo(w/2-14,h/2);c.lineTo(w/2+14,h/2);c.moveTo(w/2,h/2-14);c.lineTo(w/2,h/2+14);c.stroke();
- c.fillStyle='#fff';c.font='10px DM Sans';c.fillText('EMAN CAM 01  ·  '+(scene==='mountain'?'ALPINE VIEW':'COASTAL VIEW'),30,40);
-}
-function takePhoto(){drawPhoto();let url=pc.toDataURL('image/jpeg',.88);let items=JSON.parse(localStorage.getItem('emanMemories')||'[]');items.unshift({url,scene,date:new Date().toLocaleDateString()});items=items.slice(0,18);try{localStorage.setItem('emanMemories',JSON.stringify(items))}catch(e){alert('Storage is full. Please remove a few old photos first.')}renderGallery();sound(900,.1,'sine');}
-function renderGallery(){let items=JSON.parse(localStorage.getItem('emanMemories')||'[]');$('gallery').innerHTML='';items.forEach((it,i)=>{let card=document.createElement('div');card.className='memory';let img=document.createElement('img');img.src=it.url;img.alt='Saved '+it.scene+' memory';let row=document.createElement('div');row.textContent=it.scene.toUpperCase()+' · '+it.date;let a=document.createElement('a');a.href=it.url;a.download='Eman-memory-'+(i+1)+'.jpg';a.textContent='SAVE TO PHONE ↓';a.style.cssText='display:block;color:#e9c982;padding:0 9px 12px;font-size:11px;text-decoration:none';card.append(img,row,a);$('gallery').append(card)})}
-renderGallery();
-const hc=$('holyCanvas'),hctx=hc.getContext('2d');let dragX=0,dragging=false,startX=0,base=0;
-function drawHoly(){let z=fit(hc),c=z.x,w=z.w,h=z.h;let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#263f50');grad.addColorStop(.45,'#a18d73');grad.addColorStop(1,'#191e24');c.fillStyle=grad;c.fillRect(0,0,w,h);
- // subtle stars and distant mosque arcade
- for(let i=0;i<70;i++){let x=(i*113+dragX*.35)%w,y=(i*47)% (h*.38);c.fillStyle='#fff9';c.fillRect((x+w)%w,y,1.5,1.5)}
- let shift=((dragX%w)+w)%w;
- c.fillStyle='#d7c7a2';for(let i=-1;i<9;i++){let x=i*w/7-shift*.18;c.fillRect(x,h*.42,Math.max(1,w/130),h*.25);c.beginPath();c.arc(x+w/26,h*.42,w/26,Math.PI,0);c.fill()}
- c.fillStyle='#171b20';c.fillRect(0,h*.68,w,h*.32);
- // Kaaba respectful simple central silhouette
- let kx=w*.5+Math.sin(dragX*.002)*w*.04,ky=h*.56,kw=Math.min(w*.25,180),kh=h*.25;
- c.fillStyle='#0b0d11';c.fillRect(kx-kw/2,ky,kw,kh);
- c.fillStyle='#c9a85f';c.fillRect(kx-kw/2,ky+kh*.24,kw,kh*.07);c.fillRect(kx-kw/2,ky+kh*.28,kw,2);
- c.fillStyle='#f0dfb0';c.globalAlpha=.8;c.font='11px DM Sans';c.textAlign='center';c.fillText('MASJID AL-HARAM · A MOMENT OF PEACE',w/2,h-22);c.globalAlpha=1;c.textAlign='left';
-}
-hc.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;base=dragX;hc.setPointerCapture(e.pointerId)});
-hc.addEventListener('pointermove',e=>{if(dragging){dragX=base+(e.clientX-startX);drawHoly()}});
-hc.addEventListener('pointerup',()=>dragging=false);hc.addEventListener('pointercancel',()=>dragging=false);
-function dua(){let lines=['May Allah fill your life with peace, barakah, and beautiful moments.','May Allah protect you, guide you, and make your dreams good for you.','May every step bring you closer to kindness, gratitude, and faith.'];$('duaText').textContent=lines[Math.floor(Math.random()*lines.length)];sound(520,.3,'sine',.02)}
-drawHoly();drawPhoto();
-</script>
-</body></html>
+makeWorld('mountain');
+function loadBike(file){if(!file)return;const url=URL.createObjectURL(file);new GLTFLoader().load(url,gltf=>{if(bikeRoot)scene.remove(bikeRoot);bikeRoot=new THREE.Group();bike=gltf.scene;bike.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const box=new THREE.Box3().setFromObject(bike),size=box.getSize(new THREE.Vector3()),max=Math.max(size.x,size.y,size.z);bike.scale.setScalar(3.2/max);bike.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(bike);bike.position.sub(b2.getCenter(new THREE.Vector3()));bike.position.y-=b2.min.y;bikeRoot.add(bike);scene.add(bikeRoot);bikeRoot.position.set(0,.18,1);status.textContent='BMW 3D model loaded. Tap and hold THROTTLE to ride.';URL.revokeObjectURL(url)},undefined,e=>{status.textContent='Could not load this model. Please choose a valid .glb file.';console.error(e);URL.revokeObjectURL(url)})}
+document.querySelector('#bikeFile').addEventListener('change',e=>loadBike(e.target.files[0]));
+function resize(){let r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+function startAudio(){if(audio){audio.resume();return}audio=new (window.AudioContext||window.webkitAudioContext)();osc=audio.createOscillator();osc.type='sawtooth';filter=audio.createBiquadFilter();filter.type='lowpass';gain=audio.createGain();gain.gain.value=0;osc.connect(filter);filter.connect(gain);gain.connect(audio.destination);osc.start();soundOn=true;document.querySelector('#soundBtn').textContent='ENGINE SOUND: ON';}
+document.querySelector('#engineFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(engineUrl)URL.revokeObjectURL(engineUrl);engineUrl=URL.createObjectURL(f);if(engineClip){engineClip.pause();engineClip=null}engineClip=new Audio(engineUrl);engineClip.loop=true;engineClip.volume=.7;status.textContent='Recorded engine audio loaded. Tap ENGINE SOUND to hear it while riding.'});
+document.querySelector('#soundBtn').onclick=()=>{if(engineClip){soundOn=!soundOn;document.querySelector('#soundBtn').textContent='ENGINE SOUND: '+(soundOn?'ON':'OFF');if(soundOn){engineClip.play().catch(()=>{status.textContent='Tap ENGINE SOUND again to allow audio playback.'})}else engineClip.pause()}else{if(!audio)startAudio();else{soundOn=!soundOn;audio.resume();document.querySelector('#soundBtn').textContent='ENGINE SOUND: '+(soundOn?'ON':'OFF');if(!soundOn)gain.gain.setTargetAtTime(0,audio.currentTime,.08)}}};
+document.querySelector('#viewBtn').onclick=()=>{view=view==='chase'?'cockpit':'chase';document.querySelector('#viewBtn').textContent='CAMERA: '+view.toUpperCase()};
+function hold(id,fn){let el=document.querySelector(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);fn(true)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>fn(false)))}
+hold('#throttle',v=>throttle=v);hold('#brake',v=>braking=v);hold('#left',v=>{if(v)steer=-1;else if(steer===-1)steer=0});hold('#right',v=>{if(v)steer=1;else if(steer===1)steer=0});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')throttle=true;if(e.key==='ArrowDown'||e.key==='s')braking=true;if(e.key==='ArrowLeft'||e.key==='a')steer=-1;if(e.key==='ArrowRight'||e.key==='d')steer=1});window.addEventListener('keyup',e=>{if(e.key==='ArrowUp'||e.key==='w')throttle=false;if(e.key==='ArrowDown'||e.key==='s')braking=false;if(['ArrowLeft','a','ArrowRight','d'].includes(e.key))steer=0});
+document.querySelector('#mountain').onclick=()=>makeWorld('mountain');document.querySelector('#sea').onclick=()=>makeWorld('sea');document.querySelector('#reset').onclick=()=>{speed=0;steer=0;if(bikeRoot)bikeRoot.position.set(0,.18,1)};window.setWorld=makeWorld;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(throttle)speed=Math.min(48,speed+17*dt);else speed=Math.max(0,speed-4.5*dt);if(braking)speed=Math.max(0,speed-28*dt);if(bikeRoot){bikeRoot.position.x=THREE.MathUtils.damp(bikeRoot.position.x,steer*2.5,3.5,dt);bikeRoot.rotation.z=THREE.MathUtils.damp(bikeRoot.rotation.z,-steer*.22,4,dt);bikeRoot.rotation.y=THREE.MathUtils.damp(bikeRoot.rotation.y,steer*.08,4,dt)}worldGroup.position.z=(worldGroup.position.z+speed*dt*.55)%12;let target;if(view==='cockpit'&&bikeRoot){target=new THREE.Vector3(bikeRoot.position.x,.95,bikeRoot.position.z-0.35);camera.position.lerp(target,1-Math.exp(-5*dt));camera.rotation.set(-.04,0,0)}else{let pos=new THREE.Vector3((bikeRoot?.position.x||0)*.5,4.1,8.5);camera.position.lerp(pos,1-Math.exp(-3*dt));camera.lookAt(bikeRoot?new THREE.Vector3(bikeRoot.position.x,.8,-4):new THREE.Vector3(0,1,-4))}if(engineClip&&soundOn){engineClip.playbackRate=THREE.MathUtils.clamp(.8+speed/65,.8,1.55);engineClip.volume=THREE.MathUtils.clamp(.35+speed/90,.35,.9)}else if(audio&&soundOn){let rpm=70+speed*5+(throttle?75:0);osc.frequency.setTargetAtTime(rpm,audio.currentTime,.06);filter.frequency.setTargetAtTime(250+speed*35,audio.currentTime,.08);gain.gain.setTargetAtTime(throttle?.055:(speed>1?.018:0),audio.currentTime,.09)}speedEl.textContent='PACE '+Math.round(speed*2.1);document.querySelector('#gear').textContent='GEAR '+(speed<1?'N':speed<12?'1':speed<23?'2':speed<34?'3':'4');renderer.render(scene,camera)}animate();
+</script></body></html>
+
