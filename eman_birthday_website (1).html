@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170f2b">
+<title>Happy Birthday Eman ✨</title>
+<style>
+:root{--pink:#ff8fc7;--gold:#ffd98a;--ink:#170f2b;--cream:#fff7fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 15%,#744c9b55,transparent 32%),radial-gradient(circle at 85% 70%,#b83f8050,transparent 35%);z-index:-1}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:35px 20px;position:relative}
+.stars{position:absolute;inset:0;opacity:.65;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffd98a 1px,transparent 1px);background-size:57px 57px,91px 91px;background-position:0 0,23px 31px;mask-image:linear-gradient(to bottom,black,transparent)}
+.hero-inner{max-width:760px;position:relative}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(64px,16vw,125px);line-height:.9;margin:20px 0;color:#fff;text-shadow:0 0 35px #ff8fc788}
+h1 span{color:var(--pink);font-style:italic}
+.subtitle{font:15px/1.7 Arial,sans-serif;color:#e7d8ed;max-width:490px;margin:25px auto}
+button,.button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(100deg,var(--pink),var(--gold));color:#28142d;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 8px 30px #ff8fc733}
+.scroll{display:block;margin-top:45px;color:#d7bddf;font:11px Arial,sans-serif;letter-spacing:3px}
+section{padding:76px 20px;max-width:1000px;margin:auto}
+.section-tag{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase}
+h2{font-size:clamp(34px,8vw,54px);margin:12px 0 18px}
+.intro{color:#e5d9ea;font:15px/1.8 Arial,sans-serif;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.card{background:#ffffff0d;border:1px solid #ffffff20;border-radius:22px;padding:25px;backdrop-filter:blur(8px)}
+.emoji{font-size:38px}
+.card h3{font-size:24px;margin:13px 0 8px;color:var(--gold)}
+.card p{font:14px/1.7 Arial,sans-serif;color:#e5d9ea;margin:0}
+.letter{background:linear-gradient(145deg,#fff1f8,#f4e8ff);color:#382344;border-radius:26px;padding:clamp(25px,6vw,48px);margin-top:28px;box-shadow:0 20px 60px #0003}
+.letter h2{color:#8c3c78}
+.letter p{font:15px/1.9 Arial,sans-serif}
+.dua{border-left:3px solid #e9b65e;padding:5px 0 5px 18px;margin-top:22px;font-style:italic}
+.footer{text-align:center;padding:55px 20px 70px;color:#d7bddf;font:13px/1.8 Arial,sans-serif}
+.confetti{position:fixed;top:-20px;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:.1}}
+.glow{color:var(--pink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="stars"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">A little celebration for someone special</div>
+    <h1>Happy<br><span>Eman</span>!</h1>
+    <p class="subtitle">To the coolest little sister — may your day be full of smiles, surprises, beautiful memories and everything you love. 💗</p>
+    <button onclick="celebrate()">Tap for a birthday surprise ✨</button>
+    <span class="scroll">SCROLL DOWN FOR YOUR SURPRISE ↓</span>
+  </div>
+</header>
+
+<section>
+  <div class="section-tag">A few things that make you, YOU</div>
+  <h2>Your kind of <span class="glow">magic</span> ✨</h2>
+  <p class="intro">A birthday wish inspired by the things you love most. Keep dreaming big, Eman — the world is waiting for your adventures.</p>
+  <div class="grid">
+    <article class="card"><div class="emoji">🏍️</div><h3>Big bike energy</h3><p>May life bring you exciting adventures, confidence, and plenty of unforgettable rides to dream about!</p></article>
+    <article class="card"><div class="emoji">📷</div><h3>Moments worth keeping</h3><p>May your camera always capture beautiful places, happy faces and memories you'll treasure forever.</p></article>
+    <article class="card"><div class="emoji">🕋</div><h3>A beautiful dream</h3><p>May Allah invite you to Makkah, accept your duas and fill your life with peace, barakah and happiness. Ameen.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="section-tag">From your big brother</div>
+  <h2>A little <span class="glow">letter</span> for you 💌</h2>
+  <div class="letter">
+    <h2>Dear Eman,</h2>
+    <p>Happy Birthday to my little sister! ❤️</p>
+    <p>Keep being your funny, wonderful self. I hope you get lots of happiness, success, good memories, and all the little things that make you excited. Never stop dreaming — whether it's about your favourite bikes, capturing the perfect photo, or visiting the blessed city of Makkah.</p>
+    <p>May Allah protect you, guide you, keep you smiling and make every year better than the last. And remember, no matter how grown-up you get, you'll always be my little sister. 😄</p>
+    <p><strong>Lots of duas and love,</strong><br>Your big brother 💗</p>
+    <p class="dua">May Allah bless your new year of life with peace, good health, success and countless reasons to smile. Ameen.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div style="font-size:34px">🎂 ✨ 🎀</div>
+  Made with love, just for Eman.<br>
+  <span class="glow">Happy Birthday!</span>
+</footer>
+<script>
+function celebrate(){
+  const symbols=["💗","✨","🎀","🎉","⭐","🌸"];
+  for(let i=0;i<65;i++){
+    const el=document.createElement("span");
+    el.className="confetti";
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.animationDuration=(2.5+Math.random()*3)+"s";
+    el.style.fontSize=(14+Math.random()*18)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  }
+  document.querySelector("button").textContent="You deserve all the happiness, Eman! 💖";
+}
+</script>
+</body>
+</html>
