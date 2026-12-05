@@ -1,131 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d20">
-<title>Eman — Your Birthday Adventure</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080912">
+<title>EMAN — The Birthday Experience</title>
 <style>
-:root{--night:#100d20;--plum:#271637;--pink:#ff9bc8;--gold:#f7d58a;--cream:#fff8f2;--muted:#d9cde2}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:36px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#71365d 0,transparent 48%),linear-gradient(160deg,#17112b,#28183c 60%,#120e20)}
-.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f7d58a 1px,transparent 1px);background-size:53px 53px,91px 91px;background-position:0 0,22px 31px;opacity:.5}
-.hero-content{position:relative;max-width:720px}
-.eyebrow,.tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(58px,14vw,112px);line-height:.9;margin:22px 0 16px;text-shadow:0 0 35px #ff9bc866}
-h1 em{color:var(--pink);font-weight:400}
-.hero p{max-width:510px;margin:0 auto 25px;color:var(--muted);line-height:1.8}
-.primary,.action{border:0;border-radius:99px;padding:14px 22px;background:linear-gradient(100deg,var(--pink),var(--gold));color:#24142b;font-weight:800;box-shadow:0 8px 28px #ff9bc833}
-.scroll{display:block;margin-top:45px;font-size:10px;letter-spacing:3px;color:#d9cde2}
-section{padding:76px 20px;max-width:1000px;margin:auto}
-h2{font:clamp(34px,8vw,55px)/1.05 Georgia,serif;margin:12px 0 16px}
-.lead{color:var(--muted);line-height:1.8;max-width:650px}
-.adventure{display:grid;grid-template-columns:1fr;gap:18px;margin-top:28px}
-.panel{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff20;border-radius:25px;padding:24px;overflow:hidden}
-.panel h3{font:27px Georgia,serif;color:var(--gold);margin:12px 0 8px}
-.panel p{color:var(--muted);line-height:1.7;font-size:14px}
-.big-emoji{font-size:42px}
-.scene{height:220px;border-radius:18px;position:relative;overflow:hidden;margin:16px 0;background:linear-gradient(#8c6a9b,#ed9e9e 68%,#34243c 69%)}
-.sun{position:absolute;width:58px;height:58px;border-radius:50%;background:#ffe1a1;right:17%;top:23px;box-shadow:0 0 35px #ffe1a188}
-.road{position:absolute;bottom:-12px;left:-5%;width:110%;height:90px;background:#24232e;transform:perspective(100px) rotateX(8deg)}
-.road:after{content:"";position:absolute;left:50%;top:0;height:100%;border-left:5px dashed #f5dba2;transform:translateX(-50%)}
-.bike{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:68px;filter:drop-shadow(0 7px 5px #1118);transition:transform .25s}
-.ride-btn{border:1px solid #ffffff30;background:#ffffff12;color:white;border-radius:99px;padding:11px 16px;font-weight:700}
-.ride-status{font-size:12px;color:var(--gold);min-height:20px;margin-top:10px}
-.photo-scene{height:220px;border-radius:18px;background:linear-gradient(145deg,#6d8292,#f0c6a1 60%,#425365);position:relative;display:grid;place-items:center;overflow:hidden;margin:16px 0}
-.viewfinder{width:74%;height:70%;border:2px solid #ffffffbb;border-radius:12px;position:relative;display:grid;place-items:center}
-.viewfinder:before,.viewfinder:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff70;border-radius:5px}
-.lens{width:75px;height:75px;border:9px solid #282433;border-radius:50%;background:radial-gradient(circle,#86c9d2 0 17%,#263b56 19% 45%,#111 48%);box-shadow:0 0 0 6px #ffffff55}
-.focus{position:absolute;width:24px;height:24px;border:1px solid white;top:50%;left:50%;transform:translate(-50%,-50%)}
-.camera-btn{border:1px solid #ffffff40;background:#ffffff18;color:white;border-radius:99px;padding:11px 16px;font-weight:700}
-.flash{position:fixed;inset:0;background:#fff;z-index:10;pointer-events:none;opacity:0}
-.flash.on{animation:flash .35s}
-@keyframes flash{0%{opacity:.9}100%{opacity:0}}
-.photo-note{color:var(--gold);font-size:12px;min-height:18px;margin-top:10px}
-.makkah{height:245px;border-radius:18px;position:relative;overflow:hidden;margin:16px 0;background:linear-gradient(#1e3151,#e8a978 70%,#533d42)}
-.makkah:before{content:"";position:absolute;bottom:0;left:0;right:0;height:85px;background:linear-gradient(90deg,#d6c7b5,#fff0d4,#bba995)}
-.kaaba{position:absolute;bottom:45px;left:50%;transform:translateX(-50%);width:112px;height:125px;background:linear-gradient(90deg,#09090d,#24212a 55%,#09090d);box-shadow:0 10px 22px #17111c77}
-.kaaba:before{content:"";position:absolute;top:27px;left:0;right:0;height:13px;background:linear-gradient(#e8c878,#fff0b5,#bb9147)}
-.kaaba:after{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:#17151b}
-.arch{position:absolute;bottom:0;width:65px;height:82px;border:7px solid #f2e8d8;border-bottom:0;border-radius:40px 40px 0 0;opacity:.7}
-.arch.a{left:8%}.arch.b{right:8%}
-.dua{border-left:3px solid var(--gold);padding-left:16px;font-family:Georgia,serif;font-style:italic;color:#f8dfb2;line-height:1.7}
-.letter{background:linear-gradient(145deg,#fff2f8,#f2eaff);color:#382344;border-radius:25px;padding:clamp(24px,6vw,44px);margin-top:25px}
-.letter h2{color:#8d3e78}.letter p{line-height:1.85}
-footer{text-align:center;padding:55px 20px 70px;color:var(--muted);font-size:13px}
-@media(min-width:700px){.adventure{grid-template-columns:repeat(2,1fr)}.panel:last-child{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#080912;--paper:#f4eee6;--muted:#b7b2c2;--gold:#d9b77a;--pink:#e8a5c5;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--paper);font-family:'DM Sans',sans-serif;overflow-x:hidden}button{font:inherit;cursor:pointer}a{color:inherit}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:25px clamp(20px,6vw,80px);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e6dfd5}
+.brand{font-weight:700;letter-spacing:4px}.nav-right{display:flex;gap:25px;align-items:center}.sound{border:1px solid #ffffff35;background:#ffffff0b;color:#fff;border-radius:30px;padding:9px 13px;font-size:10px;letter-spacing:1px}
+.hero{min-height:100svh;position:relative;display:flex;align-items:end;padding:140px clamp(22px,8vw,120px) 10vh;overflow:hidden;background:radial-gradient(ellipse at 72% 36%,#563c6655,transparent 34%),linear-gradient(120deg,#0a0b15 8%,#171323 58%,#382638)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080912 0%,#080912bb 42%,transparent 100%),linear-gradient(0deg,#080912 0%,transparent 48%)}
+.orbit{position:absolute;width:min(70vw,780px);aspect-ratio:1;border:1px solid #ffffff12;border-radius:50%;right:-8%;top:8%;box-shadow:0 0 0 60px #ffffff06,0 0 0 120px #ffffff04}
+.hero-art{position:absolute;right:4%;top:15%;width:min(55vw,700px);height:65%;opacity:.9}
+.hero-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 35px 45px #0009)}
+.hero-copy{position:relative;z-index:2;max-width:700px}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:36px;height:1px;background:var(--gold)}
+h1{font:clamp(66px,13vw,154px)/.82 'Playfair Display',serif;letter-spacing:-5px;margin:30px 0 25px;font-weight:500}h1 em{color:var(--pink);font-weight:500}
+.hero-sub{max-width:440px;color:#d1c8d4;font-size:14px;line-height:1.9}
+.cta{margin-top:25px;background:var(--gold);color:#17121b;border:0;padding:15px 22px;border-radius:2px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:.25s}.cta:hover{transform:translateY(-3px);box-shadow:0 12px 30px #d9b77a44}
+.hero-foot{position:absolute;bottom:30px;left:clamp(22px,8vw,120px);right:clamp(22px,8vw,120px);display:flex;justify-content:space-between;color:#a7a0ad;font-size:9px;letter-spacing:2px;text-transform:uppercase;z-index:2}
+.section{padding:120px clamp(22px,8vw,120px);position:relative}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}.section h2{font:clamp(42px,7vw,82px)/.98 'Playfair Display',serif;font-weight:500;letter-spacing:-2px;margin:16px 0 0}.section h2 em{color:var(--pink)}.intro{max-width:340px;color:var(--muted);font-size:13px;line-height:1.9}
+.experience{display:grid;grid-template-columns:1.05fr .95fr;min-height:500px;border:1px solid var(--line);background:linear-gradient(120deg,#ffffff08,#ffffff02);margin:22px 0;overflow:hidden}
+.experience:nth-child(even){grid-template-columns:.95fr 1.05fr}.experience:nth-child(even) .visual{order:2}
+.visual{position:relative;min-height:390px;overflow:hidden;background:#181b28}
+.visual .visual-label{position:absolute;top:24px;left:25px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#ffffffa8;z-index:2}
+.exp-copy{padding:clamp(28px,5vw,68px);display:flex;flex-direction:column;justify-content:center}
+.number{font:italic 14px 'Playfair Display',serif;color:var(--gold)}
+.exp-copy h3{font:clamp(36px,5vw,58px)/1.02 'Playfair Display',serif;font-weight:500;margin:16px 0}
+.exp-copy p{color:var(--muted);font-size:13px;line-height:1.9;max-width:390px}
+.exp-btn{align-self:flex-start;margin-top:20px;border:1px solid #ffffff45;background:transparent;color:#fff;padding:13px 17px;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:.2s}.exp-btn:hover{background:#ffffff16;border-color:var(--gold)}
+/* cinematic bike art */
+.bike-scene{height:100%;min-height:390px;position:absolute;inset:0;background:linear-gradient(#252b3c 0%,#9c7776 54%,#e5a878 55%,#3a3037 56%,#12131d 100%)}
+.bike-scene:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#f8d6a0;filter:blur(1px);right:14%;top:12%;box-shadow:0 0 90px #ffc98788}
+.mountain{position:absolute;bottom:28%;width:120%;height:38%;background:#40394a;clip-path:polygon(0 100%,15% 30%,26% 72%,43% 10%,61% 76%,77% 20%,100% 100%);opacity:.8}
+.road{position:absolute;bottom:-20%;left:-20%;width:140%;height:52%;background:linear-gradient(90deg,#171923,#35303a,#171923);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.road:after{content:"";position:absolute;left:49%;top:5%;height:100%;border-left:3px dashed #d8c5a1;opacity:.65}
+.motorcycle{position:absolute;z-index:2;bottom:21%;left:50%;width:min(75%,440px);transform:translateX(-50%);transition:transform .15s}
+.motorcycle svg{width:100%;filter:drop-shadow(0 20px 16px #0008)}
+.speedline{position:absolute;height:1px;background:#fff8;left:-40%;width:30%;top:55%;opacity:0}
+.riding .speedline{animation:speed 1s linear infinite}.riding .motorcycle{animation:bounce .3s infinite alternate}
+@keyframes speed{to{transform:translateX(500%);opacity:0}}@keyframes bounce{to{translate:0 -4px}}
+.ride-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.meter{height:3px;background:#ffffff24;width:100px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.camera-scene{position:absolute;inset:0;background:linear-gradient(140deg,#d8c6b1,#8b9ca0 45%,#263e4d);display:grid;place-items:center}
+.camera-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101c28aa,transparent 70%)}
+.photo-sun{position:absolute;width:85px;height:85px;border-radius:50%;background:#fff0c8;top:18%;right:20%;box-shadow:0 0 65px #fff1c8}
+.photo-hills{position:absolute;bottom:0;left:0;right:0;height:53%;background:#334b4c;clip-path:polygon(0 65%,18% 28%,35% 64%,57% 12%,78% 63%,100% 30%,100% 100%,0 100%)}
+.camera-frame{position:relative;z-index:2;width:74%;height:70%;border:1px solid #ffffffbb;box-shadow:0 0 0 1px #0003;display:grid;place-items:center}
+.camera-frame:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff66}
+.camera-cross{position:absolute;width:24px;height:24px;border:1px solid #ffffffaa}
+.camera-lens{width:90px;height:90px;border-radius:50%;border:12px solid #181b27;background:radial-gradient(circle,#8cb8bd 0 18%,#304d65 20% 50%,#10131d 53%);box-shadow:0 0 0 7px #ffffff42,0 0 35px #0d1726}
+.camera-meta{position:absolute;bottom:20px;left:25px;right:25px;display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#fff;z-index:3}
+.shutter{width:58px;height:58px;border:2px solid white;border-radius:50%;background:#ffffff30;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4}.shutter:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30}.flash.on{animation:flash .45s}@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+/* Makkah */
+.makkah-scene{position:absolute;inset:0;background:linear-gradient(#18233b 0%,#876c77 54%,#d3a47e 100%);overflow:hidden}
+.makkah-scene:before{content:"";position:absolute;bottom:0;left:0;right:0;height:34%;background:repeating-linear-gradient(90deg,#e5d8c7 0 22px,#c8b9a8 23px 29px);opacity:.55}
+.haram-arch{position:absolute;bottom:16%;width:23%;height:53%;border:12px solid #eee1cc;border-bottom:0;border-radius:100px 100px 0 0;opacity:.58}
+.haram-arch.a{left:5%}.haram-arch.b{right:5%}
+.kaaba{position:absolute;z-index:2;width:29%;height:43%;bottom:22%;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#08090d,#29252a 48%,#090a0e);box-shadow:0 18px 35px #0006}
+.kaaba:before{content:"";position:absolute;left:0;right:0;top:23%;height:12px;background:linear-gradient(#b88e4b,#f2d68e,#9c743e)}
+.kaaba:after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#08090c}
+.makkah-glow{position:absolute;top:9%;left:50%;width:180px;height:180px;transform:translateX(-50%);border-radius:50%;background:#ffdfb0;filter:blur(75px);opacity:.38}
+.scene-caption{position:absolute;bottom:22px;left:24px;color:#fff;font:italic 18px 'Playfair Display',serif;z-index:3}
+.dua-box{border-left:2px solid var(--gold);padding:4px 0 4px 16px;color:#e9d6b5;font:italic 17px/1.7 'Playfair Display',serif;margin-top:15px}
+.letter-section{background:linear-gradient(135deg,#21182b,#131321);padding:clamp(35px,8vw,95px);border:1px solid #ffffff1a;position:relative;overflow:hidden}
+.letter-section:after{content:"E";position:absolute;right:3%;top:-25%;font:360px 'Playfair Display',serif;color:#ffffff06}
+.letter-section h2{font:clamp(42px,7vw,78px) 'Playfair Display',serif;font-weight:500;margin:20px 0;color:#f5e9dc}
+.letter-section p{max-width:650px;color:#d1c7d3;font-size:14px;line-height:2;position:relative;z-index:1}
+.signature{font:italic 23px 'Playfair Display',serif;color:var(--pink)!important}
+footer{text-align:center;padding:55px 20px;color:#8e8799;font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;transition:.3s;background:#f4eee6;color:#17121b;padding:12px 18px;font-size:12px;z-index:40;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){nav{padding:18px 20px}.nav-right a{display:none}.hero{padding-bottom:100px}.hero-art{right:-25%;top:15%;width:95vw;height:48%;opacity:.55}.hero:before{background:linear-gradient(90deg,#080912dd,#08091255),linear-gradient(0deg,#080912 0%,transparent 70%)}.hero-copy{margin-top:90px}.hero-foot{font-size:8px}.section{padding-top:80px;padding-bottom:80px}.section-head{display:block}.intro{margin-top:20px}.experience,.experience:nth-child(even){grid-template-columns:1fr}.experience:nth-child(even) .visual{order:0}.visual{min-height:330px}.exp-copy{padding:30px}.motorcycle{width:88%}.letter-section:after{font-size:220px}}
 </style>
 </head>
 <body>
-<div class="flash" id="flash"></div>
+<div class="noise"></div><div class="flash" id="flash"></div><div class="toast" id="toast"></div>
+<nav><div class="brand">E / 17</div><div class="nav-right"><a href="#dreams">THE DREAMS</a><a href="#letter">A LETTER</a><button class="sound" id="soundBtn" onclick="toggleSound()">♫ SOUND OFF</button></div></nav>
 <header class="hero">
- <div class="stars"></div><div class="hero-content">
-  <div class="eyebrow">A birthday adventure, made just for you</div>
-  <h1>Happy<br><em>Eman!</em></h1>
-  <p>Today, the world is your little adventure. Imagine the open road, beautiful moments through your camera, and a heartfelt wish to visit the most special place. 💗</p>
-  <button class="primary" onclick="document.getElementById('adventures').scrollIntoView({behavior:'smooth'})">Start your adventure ✨</button>
-  <span class="scroll">YOUR LITTLE WORLD OF DREAMS ↓</span>
+ <div class="orbit"></div>
+ <div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 700 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <circle cx="410" cy="240" r="175" stroke="#D9B77A" stroke-opacity=".25"/>
+   <circle cx="410" cy="240" r="215" stroke="#fff" stroke-opacity=".09"/>
+   <path d="M0 500 Q180 400 350 490 T700 455 V600 H0Z" fill="#3D2945" opacity=".8"/>
+   <path d="M0 530 Q190 460 350 525 T700 490" stroke="#E8A5C5" stroke-opacity=".35"/>
+   <path d="M70 555 Q260 485 420 545 T700 520" stroke="#D9B77A" stroke-opacity=".25"/>
+   <g transform="translate(115 170)" stroke="#E9D5C3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="125" cy="290" r="48" stroke="#D9B77A" stroke-width="7"/><circle cx="430" cy="290" r="48" stroke="#D9B77A" stroke-width="7"/>
+    <path d="M125 290 L210 195 L300 290 L205 290 L250 210 L350 205 L430 290" stroke="#E8A5C5" stroke-width="10"/>
+    <path d="M210 195 L185 180 L155 180 M350 205 L370 175 L405 175 M300 290 L330 145 L380 145" stroke-width="7"/>
+    <path d="M248 210 L290 190 L345 192 L370 215 L350 235 L275 238Z" fill="#20202E" stroke="#E8A5C5" stroke-width="5"/>
+    <path d="M327 190 L342 155 L370 150 L388 165 L372 190Z" fill="#D9B77A" stroke="#D9B77A"/>
+    <path d="M240 210 L225 170 L255 165 L280 190" stroke-width="7"/>
+   </g>
+  </svg>
  </div>
+ <div class="hero-copy"><div class="kicker">A private little universe, made for you</div><h1>Dear<br><em>Eman.</em></h1><p class="hero-sub">Some people collect things. You collect dreams — the sound of an open road, the beauty of a perfect frame, and a journey your heart quietly wishes for.</p><button class="cta" onclick="document.getElementById('dreams').scrollIntoView({behavior:'smooth'})">Enter your world&nbsp; ↗</button></div>
+ <div class="hero-foot"><span>December · A day for Eman</span><span>Made with love by your big brother</span></div>
 </header>
-
-<section id="adventures">
- <div class="tag">Three things you love</div>
- <h2>Pick a little <span style="color:var(--pink)">adventure</span></h2>
- <p class="lead">A tiny birthday world where you can feel the excitement, frame a memory, and send a dua from the heart.</p>
- <div class="adventure">
-  <article class="panel">
-   <div class="big-emoji">🏍️</div><h3>The open-road feeling</h3>
-   <p>Engine imagination on, worries off. Tap the button and watch your little ride scene come alive!</p>
-   <div class="scene"><div class="sun"></div><div class="road"></div><div class="bike" id="bike">🏍️</div></div>
-   <button class="ride-btn" id="ride" onclick="rideBike()">Feel the ride →</button>
-   <div class="ride-status" id="rideStatus">Ready for a little daydream?</div>
-  </article>
-
-  <article class="panel">
-   <div class="big-emoji">📸</div><h3>Through your lens</h3>
-   <p>Find the frame, focus on the moment, and capture a pretend birthday memory. Say cheese!</p>
-   <div class="photo-scene"><div class="viewfinder"><div class="lens"></div><div class="focus"></div></div></div>
-   <button class="camera-btn" onclick="takePhoto()">📷 Capture a moment</button>
-   <div class="photo-note" id="photoNote">Your imaginary camera is ready.</div>
-  </article>
-
-  <article class="panel">
-   <div class="big-emoji">🕋</div><h3>A dream close to the heart</h3>
-   <p>May the wish you carry in your heart come true. Imagine a peaceful moment in Makkah, with a heart full of gratitude and duas.</p>
-   <div class="makkah"><div class="arch a"></div><div class="arch b"></div><div class="kaaba"></div></div>
-   <p class="dua">“Ya Allah, invite Eman to Your blessed house, make her journey easy, accept her duas, and fill her heart with peace. Ameen.”</p>
-  </article>
- </div>
+<section class="section" id="dreams">
+ <div class="section-head"><div><div class="eyebrow">01 / 03 — The things you dream of</div><h2>Three worlds.<br><em>One beautiful you.</em></h2></div><p class="intro">This isn't just a birthday page. It's a little place built around the things that make your eyes light up. Take your time.</p></div>
+ <article class="experience">
+  <div class="visual" id="bikeVisual"><div class="visual-label">01 — The open road</div><div class="bike-scene"><div class="mountain"></div><div class="road"></div><div class="speedline" style="top:38%"></div><div class="speedline" style="top:52%;animation-delay:.3s"></div><div class="motorcycle" id="motorcycle">
+   <svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="tank" x2="0" y2="1"><stop stop-color="#f1d7a3"/><stop offset="1" stop-color="#a77a48"/></linearGradient></defs>
+    <g fill="none" stroke="#11131b" stroke-width="17"><circle cx="105" cy="184" r="53"/><circle cx="392" cy="184" r="53"/></g>
+    <g fill="none" stroke="#c7a46f" stroke-width="5"><circle cx="105" cy="184" r="39"/><circle cx="392" cy="184" r="39"/></g>
+    <path d="M105 184 L205 92 L288 184 L177 184 L235 101 L330 104 L392 184" stroke="#d6b17b" stroke-width="13" fill="none" stroke-linejoin="round"/>
+    <path d="M198 94 Q218 57 275 69 L337 102 L311 133 L220 134 L181 112Z" fill="url(#tank)" stroke="#161721" stroke-width="7"/>
+    <path d="M281 69 L305 39 L351 41 L365 61 L336 76Z" fill="#171923" stroke="#d8bd91" stroke-width="5"/>
+    <path d="M182 110 L145 82 L113 84 M337 103 L365 75 L400 74" stroke="#161721" stroke-width="11" stroke-linecap="round"/>
+    <path d="M216 134 L207 175 L260 184 L290 133" fill="#292b36" stroke="#11131b" stroke-width="7"/>
+    <path d="M226 73 L253 44 L286 48" stroke="#151720" stroke-width="10" stroke-linecap="round"/>
+    <path d="M365 60 L407 62" stroke="#f4e1bd" stroke-width="6" stroke-linecap="round"/>
+    <path d="M399 150 L435 156" stroke="#e8d5b7" stroke-width="7" stroke-linecap="round"/>
+   </svg>
+  </div></div></div>
+  <div class="exp-copy"><div class="number">No. 01 — Freedom</div><h3>Feel the<br>open road.</h3><p>Golden-hour skies. A road that disappears into the horizon. That big-bike daydream of freedom and adventure — just for a moment, this scene is yours.</p><div class="ride-controls"><button class="exp-btn" id="rideBtn" onclick="ride()">START THE RIDE&nbsp; ↗</button><div class="meter"><span id="meter"></span></div></div><p id="rideText" style="font-size:11px;color:var(--gold);min-height:18px">Tap when you're ready.</p></div>
+ </article>
+ <article class="experience">
+  <div class="visual"><div class="visual-label">02 — The art of seeing</div><div class="camera-scene"><div class="photo-sun"></div><div class="photo-hills"></div><div class="camera-frame"><div class="camera-lens"></div><div class="camera-cross"></div></div><div class="camera-meta"><span>EMAN'S VIEW</span><span>F / 1.8&nbsp;&nbsp; 1/250</span></div><button class="shutter" aria-label="Take a photo" onclick="snap()"></button></div></div>
+  <div class="exp-copy"><div class="number">No. 02 — Perspective</div><h3>Life, through<br>your lens.</h3><p>Some moments are too beautiful to leave behind. Frame the light, find your angle, and keep the little things that make life extraordinary.</p><button class="exp-btn" onclick="snap()">TAKE A PHOTO&nbsp; ↗</button><p id="photoText" style="font-size:11px;color:var(--gold);min-height:18px">Your imaginary camera is ready.</p></div>
+ </article>
+ <article class="experience">
+  <div class="visual"><div class="visual-label">03 — A prayer from the heart</div><div class="makkah-scene"><div class="makkah-glow"></div><div class="haram-arch a"></div><div class="haram-arch b"></div><div class="kaaba"></div><div class="scene-caption">Makkah al-Mukarramah</div></div></div>
+  <div class="exp-copy"><div class="number">No. 03 — The beautiful dream</div><h3>One day,<br><em>inshaAllah.</em></h3><p>May the day come when this isn't just a picture on a screen, but a moment you get to live — standing in the blessed city of Makkah, with peace in your heart.</p><div class="dua-box">“Ya Allah, invite Eman to Your blessed house. Make her journey easy, accept her duas, and fill her heart with peace. Ameen.”</div></div>
+ </article>
 </section>
-
-<section>
- <div class="tag">A message from your big brother</div>
- <div class="letter">
-  <h2>Dear Eman, 💌</h2>
-  <p>Happy Birthday to my little sister! ❤️</p>
-  <p>I hope your life is full of adventures that make your heart race with excitement, moments so beautiful you wish you could photograph them forever, and dreams that Allah turns into reality.</p>
-  <p>May you get to enjoy all the beautiful things you love — the thrill of bikes, the magic of photography, and one day, the peaceful beauty of standing in Makkah. May Allah protect you, guide you, bless you with happiness and success, and always keep that smile on your face.</p>
-  <p>And no matter how big your dreams get, remember you'll always be my little sister. Keep shining, Eman. 😄</p>
-  <p><strong>Lots of love and duas,</strong><br>Your Big Brother 💗</p>
- </div>
+<section class="section" id="letter" style="padding-top:20px">
+ <div class="letter-section"><div class="eyebrow">A note from someone who is always on your side</div><h2>For my little<br><em>sister.</em></h2><p>Happy Birthday, Eman. I hope life gives you a thousand reasons to smile — adventures that make your heart happy, moments worth photographing, and dreams that Allah turns into reality.</p><p>May you grow with courage, kindness and confidence. May you see beautiful places, make unforgettable memories, and one day visit Makkah with a heart overflowing with gratitude.</p><p>And whatever road life takes you down, remember: you will always have your big brother cheering for you, making duas for you, and occasionally annoying you. That's part of the package. 😄</p><p class="signature">With all my love,<br>Your Big Brother ♡</p></div>
 </section>
-<footer><div style="font-size:32px">🏍️ 📸 🕋</div>Made with love, just for Eman.<br><span style="color:var(--gold)">May all your beautiful dreams come true. Ameen.</span></footer>
+<footer>DESIGNED FOR EMAN · WITH LOVE, DUAS & A LITTLE BIT OF MAGIC</footer>
 <script>
-function rideBike(){
- const b=document.getElementById('bike'),s=document.getElementById('rideStatus'),btn=document.getElementById('ride');
- b.animate([{transform:'translateX(-50%) translateY(0)'},{transform:'translateX(120%) translateY(-8px)'},{transform:'translateX(-50%) translateY(0)'}],{duration:1800,easing:'ease-in-out'});
- s.textContent='Vrooom! A little imaginary ride under the open sky 🏍️';
- btn.textContent='Ride again ↻';
-}
-function takePhoto(){
- const f=document.getElementById('flash'),n=document.getElementById('photoNote');
- f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
- n.textContent='Click! 📸 One more beautiful memory for your imaginary album.';
-}
+let riding=false,rideTimer=null;
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
+function ride(){let v=document.getElementById('bikeVisual'),b=document.getElementById('rideBtn'),m=document.getElementById('meter'),t=document.getElementById('rideText');riding=!riding;if(riding){v.classList.add('riding');b.textContent='END THE RIDE  ■';t.textContent='VROOOM — chasing the sunset (just a little daydream).';let n=0;rideTimer=setInterval(()=>{n=(n+7)%101;m.style.width=n+'%'},150)}else{v.classList.remove('riding');b.textContent='START THE RIDE  ↗';t.textContent='Ride paused. The horizon will be waiting.';clearInterval(rideTimer);m.style.width='0%'}}
+function snap(){let f=document.getElementById('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');document.getElementById('photoText').textContent='CLICK! A little moment saved in your imagination. ♡';toast('A new memory for Eman’s album 📸')}
+let audioCtx=null,osc=null,gain=null,soundOn=false;
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=174;gain.gain.value=.012;osc.connect(gain);gain.connect(audioCtx.destination);osc.start()}catch(e){}}else if(osc){osc.stop();osc=null}}
 </script>
-</body>
-</html>
+</body></html>
